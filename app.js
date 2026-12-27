@@ -33,7 +33,7 @@ function flow(src) {
   const lines = src.split('\n').map(x => x.trim()).filter(Boolean);
   const cap = lines.filter(x => x.startsWith('caption:')).map(x => x.slice(8).trim()).join(' ');
   const rows = lines.filter(x => !x.startsWith('caption:')).map(r => r.split(' || ').map(b => {
-    const [t, d] = b.split(' :: ');
+    const [t, ...rest] = b.split(' :: '); const d = rest.join(' · ');
     return `<div class="fbox"><b>${esc(t.trim())}</b>${d ? `<span>${esc(d.trim())}</span>` : ''}</div>`;
   }).join(''));
   return `<figure class="flow">${rows.map(r => `<div class="frow">${r}</div>`).join('<div class="farrow" aria-hidden="true">↓</div>')}${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`;
@@ -69,7 +69,7 @@ const key = c => subj.id + '-' + c.id.toLowerCase();
 
 function drawNav(cur) {
   $('#nav').innerHTML = data.modules.map(m => `<h3>${esc(m.id)} · ${esc(m.name)}</h3>` + m.chapters.map(c =>
-    `<a href="#${key(c)}" class="${cur && cur.id === c.id ? 'cur' : ''} ${hasBody(c) ? '' : 'todo'}"><span class="id">${esc(c.id)}</span><span>${esc(c.title)}</span><span class="tick">${revised[key(c)] ? '✓' : ''}</span></a>`
+    `<a href="#${key(c)}" class="${cur && cur.id === c.id ? 'cur' : ''} ${hasBody(c) ? '' : 'todo'}"><span class="id">${esc(c.id)}</span><span>${esc(c.title)}</span><span class="tick">${revised[key(c)] ? '✓' : (c.review ? '<i class="rvdot" title="In review"></i>' : '')}</span></a>`
   ).join('')).join('');
   const done = flat.filter(c => revised[key(c)]).length;
   $('#score').textContent = `${done}/${flat.length} revised`;
@@ -96,6 +96,7 @@ function chapter(c, hl) {
   const src = c.source === 'claude'
     ? '<span class="badge claude">Written by Claude</span>'
     : c.source === 'chatgpt' ? '<span class="badge">ChatGPT, copied word for word</span>' : '';
+  const rv = c.review ? '<span class="badge review" title="The quality check has not passed this chapter yet; facts may still change">In review</span>' : '';
   const k = key(c);
   let body;
   if (!hasBody(c)) body = '<p class="note">This chapter has no lesson yet.</p>';
@@ -107,7 +108,7 @@ function chapter(c, hl) {
   $('#main').innerHTML = `<article class="lesson">
     <div class="crumb">${esc(c.module.id)} · ${esc(c.module.name)}</div>
     <h1 class="title">${esc(c.id)} — ${esc(c.title)}</h1>
-    <div class="meta">${src}${hasBody(c) ? `<label class="rev"><input type="checkbox" id="revBox" ${revised[k] ? 'checked' : ''}> Revised</label>` : ''}</div>
+    <div class="meta">${src}${rv}${hasBody(c) ? `<label class="rev"><input type="checkbox" id="revBox" ${revised[k] ? 'checked' : ''}> Revised</label>` : ''}</div>
     ${body}
     <nav class="pager">${prev ? `<a class="prev" href="#${key(prev)}"><small>← Previous</small>${esc(prev.id)} ${esc(prev.title)}</a>` : ''}${next ? `<a class="next" href="#${key(next)}"><small>Next →</small>${esc(next.id)} ${esc(next.title)}</a>` : ''}</nav>
   </article>`;
@@ -230,6 +231,31 @@ $('#menuBtn').addEventListener('click', () => { $('#nav').classList.add('open');
 $('#scrim').addEventListener('click', closeNav);
 $('#subject').addEventListener('change', e => { location.hash = e.target.value; });
 addEventListener('hashchange', route);
+
+// Reading settings: theme, font, size, line spacing (kept on this device)
+const DEF = {theme: 'dark', font: 'overpass', size: 17, lh: 1.65};
+let prefs = Object.assign({}, DEF, store.get('prepos-settings', {}));
+function applyPrefs() {
+  const r = document.documentElement;
+  r.dataset.pt = prefs.theme; r.dataset.font = prefs.font;
+  r.style.setProperty('--fs', prefs.size + 'px'); r.style.setProperty('--lh', prefs.lh);
+  if (prefs.theme === 'system') r.style.colorScheme = ''; 
+  document.querySelectorAll('#setTheme button').forEach(b => b.classList.toggle('on', b.dataset.v === prefs.theme));
+  document.querySelectorAll('#setFont button').forEach(b => b.classList.toggle('on', b.dataset.v === prefs.font));
+  $('#setSize').value = prefs.size; $('#sizeVal').textContent = prefs.size + 'px';
+  $('#setLh').value = prefs.lh; $('#lhVal').textContent = (+prefs.lh).toFixed(2);
+  store.set('prepos-settings', prefs);
+}
+$('#setTheme').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { prefs.theme = b.dataset.v; applyPrefs(); } });
+$('#setFont').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { prefs.font = b.dataset.v; applyPrefs(); } });
+$('#setSize').addEventListener('input', e => { prefs.size = +e.target.value; applyPrefs(); });
+$('#setLh').addEventListener('input', e => { prefs.lh = +e.target.value; applyPrefs(); });
+$('#setReset').addEventListener('click', () => { prefs = Object.assign({}, DEF); applyPrefs(); });
+function toggleSettings(open) { $('#settings').hidden = !open; $('#setBtn').setAttribute('aria-expanded', String(open)); }
+$('#setBtn').addEventListener('click', () => toggleSettings($('#settings').hidden));
+$('#setClose').addEventListener('click', () => toggleSettings(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleSettings(false); });
+applyPrefs();
 
 (async () => {
   try {
