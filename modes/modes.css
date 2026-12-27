@@ -1,0 +1,47 @@
+/* PrepOS modes (Revise, Practice). Owned by the revision/practice thread. */
+.modebar{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.modebar a{display:flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600}
+.modebar a.on{background:var(--ink);color:var(--bg)}
+.modebar a:not(.on):hover{background:var(--panel)}
+.modebar a[hidden]{display:none}
+.mnote{font-size:13px;color:var(--soft);margin:4px 10px 0}
+.nav a.todo[aria-disabled]{cursor:default}
+.lessonlink{color:inherit;text-decoration:none}
+.lessonlink:hover{border-color:var(--acc)}
+.oneline{margin:6px 0 26px;padding:14px 18px;border-radius:14px;background:var(--acc);color:#fff;font-size:18.5px;line-height:1.5;font-weight:600}
+.oneline small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.85;font-weight:800}
+.oneline p{margin:2px 0 0}
+.oneline code{background:#fff3;border:0;color:#fff}
+.rh{font-size:24px;line-height:1.25;margin:34px 0 10px;font-weight:800}
+.rsec{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:4px 16px 2px;margin:0 0 12px}
+.rsec .rsh{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.rsec .rsh h3{margin:12px 0 6px;font-size:18px}
+.rsec .rsh a{font-size:13px;color:var(--brown);text-decoration:none;white-space:nowrap}
+.rsec .rsh a:hover{text-decoration:underline}
+.rsec ul{margin-bottom:10px}
+.rsec .tw{background:var(--bg)}
+.rsec .cb{margin:8px 0 12px}
+.cues{border:2px dashed var(--brown);border-radius:14px;padding:12px 16px 2px}
+.cues>p:first-child strong{font-family:'Overpass Mono',monospace;color:var(--brown);font-size:1.02em}
+.qhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.qhead .rh{margin-bottom:4px}
+.qtip{margin-top:0}
+.rqs{list-style:none;counter-reset:rq;padding:0;margin:0}
+.rqs li{counter-increment:rq;border-bottom:1px solid var(--line);padding:10px 0 10px 38px;position:relative}
+.rqs li::before{content:counter(rq);position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:var(--panel);border:1px solid var(--line);font:800 13px/26px Overpass,sans-serif;text-align:center;color:var(--brown)}
+.rq{all:unset;display:block;font-weight:700;line-height:1.45;cursor:default}
+.ra{color:var(--soft);margin-top:3px;line-height:1.5}
+.rq code,.ra code{font-family:'Overpass Mono',monospace;font-size:.88em;background:var(--panel);border:1px solid var(--line);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.hide-a .rq{cursor:pointer}
+.hide-a .rq::after{content:' ▸ tap to check';font-weight:400;font-size:13px;color:var(--acc)}
+.hide-a li.show .rq::after{content:''}
+.hide-a .ra{display:none}
+.hide-a li.show .ra{display:block}
+.rq:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+@media(max-width:900px){
+ .modebar{position:fixed;left:0;right:0;bottom:0;z-index:22;border-radius:0;border-width:1px 0 0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--sea);justify-content:space-around}
+ .modebar a{flex:1;flex-direction:column;gap:0;justify-content:center;min-height:46px;font-size:14px}
+ .modebar a.on{background:var(--bg);color:var(--ink);box-shadow:inset 0 -3px 0 var(--acc)}
+ .main{padding-bottom:110px}
+}
+@media(max-width:600px){.oneline{font-size:17px}.rsec{padding:2px 12px 0}}

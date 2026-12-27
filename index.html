@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrepOS revision</title>
+<meta name="claude:search" content="A revision site for interview preparation lessons, one page per chapter, grouped by module. Readers pick a subject, open a chapter from the menu, search across every lesson, move with next and previous buttons and tick chapters they have revised. Dark reading layout with colour-highlighted code, like an online course book or study notes site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="iconbtn" aria-label="Open chapter menu">☰</button>
+  <div class="brand">PrepOS</div>
+  <select id="subject" aria-label="Subject"></select>
+  <div class="searchwrap">
+    <input id="q" type="search" placeholder="Search all lessons" aria-label="Search all lessons" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+  <a href="#progress" class="score" id="score"></a>
+</header>
+<div class="shell">
+  <nav id="nav" class="nav" aria-label="Chapters"></nav>
+  <main id="main" class="main">
+    <p class="loading">Loading lessons…</p>
+  </main>
+</div>
+<div id="scrim" class="scrim" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
