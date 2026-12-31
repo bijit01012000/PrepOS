@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PrepOS revision</title>
-<meta name="claude:search" content="A revision site for interview preparation lessons, one page per chapter, grouped by module. Readers pick a subject, open a chapter from the menu, search across every lesson, move with next and previous buttons and tick chapters they have revised. Dark reading layout with colour-highlighted code, like an online course book or study notes site.">
+<meta name="claude:search" content="A revision site for interview preparation lessons, one page per chapter, grouped by module. Readers pick a subject, open a chapter from the menu, search across every lesson, move with next and previous buttons and tick chapters they have revised. Dark reading layout with colour-highlighted code, like an online course book or study notes site. A Revise mode gives each topic in one line with a crisp explanation, memory cues and one-line interview answers, and a Practice section shuffles MCQs, interview questions and coding questions with reveal-on-tap answers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@400;600;800&family=Source+Serif+4:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="modes/modes.css">
 <script>try{const s=JSON.parse(localStorage.getItem('prepos-settings')||'{}'),r=document.documentElement;if(s.theme)r.dataset.pt=s.theme;if(s.font)r.dataset.font=s.font;if(s.size)r.style.setProperty('--fs',s.size+'px');if(s.lh)r.style.setProperty('--lh',s.lh)}catch(e){}</script>
 </head>
 <body>
@@ -42,6 +43,7 @@
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="modes/modes.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

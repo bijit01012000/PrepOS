@@ -21,7 +21,7 @@ renderer.code = (code, lang) => {
   if (l === 'quiz') return quiz(code);
   let html;
   try { html = l && hljs.getLanguage(l) ? hljs.highlight(code, {language: l}).value : esc(code); } catch (e) { html = esc(code); }
-  const label = (!l || l === 'text') ? 'output' : l;
+  const label = (!l || l === 'text') ? 'output' : (l === 'plaintext' ? 'text' : l);
   return `<div class="cb"><div class="bar"><span>${esc(label)}</span><button type="button" class="copy">Copy</button></div><pre><code class="hljs">${html}</code></pre></div>`;
 };
 renderer.table = function (...a) {
@@ -154,6 +154,8 @@ function progressPage() {
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h === 'progress') { closeNav(); progressPage(); return; }
+  revised = store.get('prepos-revised', {});   // Revise mode can tick too
+  if (window.PrepModes && PrepModes.route(h)) { closeNav(); return; }
   const subjMatch = subjects.map(s => s.id).sort((a, b) => b.length - a.length).find(id => h === id || h.startsWith(id + '-'));
   const sid = subjMatch || '', cid = subjMatch ? h.slice(subjMatch.length + 1) : '';
   const go = () => {
